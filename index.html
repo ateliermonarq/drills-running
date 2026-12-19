@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drills running</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Drills">
+<meta name="claude:search" content="Mini appli d'éducatifs et de renforcement pour la course à pied, 16 exercices décrits : gammes ABCD, skips façon coureurs kenyans, pliométrie sur disque, mini-bande aux chevilles et fente kettlebell. Chaque exercice a sa fiche, ses consignes, ses séries, un emplacement vidéo et un prompt de génération vidéo à copier. Un minuteur guide la séance bloc par bloc, sur fond gris studio avec accent orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e7,#141414);--card:light-dark(#fff,#1f1f1f);--ink:light-dark(#151515,#f1f1ef);--mut:light-dark(#5d5d5a,#a5a5a0);--acc:#ff6a13;--line:light-dark(#d4d4d0,#2e2e2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:600 16px Inter,sans-serif;min-height:44px;border-radius:12px;border:0;cursor:pointer;padding:0 16px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:24px 16px 4px;max-width:1100px;margin:auto}
+header h1{font-size:clamp(32px,7vw,48px);font-weight:800}
+header p{color:var(--mut);margin:8px 0 0;max-width:62ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1100px;margin:auto}
+.tabs button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tabs button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+</style>
+<header>
+<h1>Drills running</h1>
+<p>16 exercices tirés de tes 5 reels, sans doublon, rangés en 5 blocs, plus 3 séances prêtes pour ta semaine.</p>
+</header>
+<style>
+.plan{max-width:1100px;margin:8px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.plan div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.plan h3{font-size:20px;margin-bottom:6px}.plan h3 span{color:var(--acc)}
+.plan p{margin:0;color:var(--mut)}
+</style>
+<section class="plan">
+<div><h3><span>Avant</span> la course</h3><p>10 min de footing lent → gammes ABCD → skips kenyans → mini-bande en activation (2 séries). Environ 10 à 15 min, puis ta séance.</p></div>
+<div><h3><span>Après</span> la course</h3><p>Après un footing facile : pliométrie disque et/ou renfo kettlebell, 2 fois par semaine. Jamais après du fractionné ou une sortie longue.</p></div>
+<div><h3><span>Pour la performance</span></h3><p>Les plus efficaces pour courir plus vite à même effort : pogos et sauts 1 jambe sur disque, puis la fente kettlebell. Côté technique : B-skip et skips pas rapides. 2 séances par semaine, 6 à 8 semaines pour sentir l'effet.</p></div>
+</section>
+<style>
+.week{max-width:1100px;margin:16px auto 0;padding:0 16px}
+.week h3{font-size:24px;margin-bottom:8px}
+.days{display:grid;gap:6px}
+.days div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.days b{font-family:Outfit,sans-serif}
+.days .q{border-color:var(--acc)}
+</style>
+<section class="week">
+<h3>Ta semaine type</h3>
+<div class="days">
+<div><b>Lundi</b><span>Repos</span></div>
+<div class="q"><b>Mardi</b><span><strong>Séance avant course</strong> → fractionné ou allure 10 km</span></div>
+<div><b>Mercredi</b><span>Repos</span></div>
+<div class="q"><b>Jeudi</b><span>Footing facile → <strong>Séance après footing</strong> (pliométrie + kettlebell)</span></div>
+<div class="q"><b>Vendredi</b><span><strong>Renfo sans course</strong> (mini-bande + pliométrie courte + kettlebell)</span></div>
+<div><b>Samedi</b><span>Repos</span></div>
+<div><b>Dimanche</b><span>Gammes ABCD → sortie longue tranquille, rien après</span></div>
+</div>
+<p style="color:var(--mut);margin:8px 0 0">Semaines 1-2 : moitié des séries de pliométrie. Dernière semaine avant le 10 km : moitié du volume, et rien d'explosif les 5 derniers jours.</p>
+</section>
+<nav class="tabs" id="tabs"></nav>
+
+<style>
+#player{max-width:1100px;margin:4px auto 16px;padding:0 16px}
+.stage{background:#1a1a1a;color:#fff;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.screen{aspect-ratio:9/12;background:#8a8a87;position:relative;display:grid;place-items:center;max-height:68vh}
+.screen video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ph{text-align:center;padding:20px;color:#222}
+.ph b{display:block;font:800 64px Outfit,sans-serif;color:#fff}
+.ph label{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;background:#fff;color:#151515;border-radius:12px;padding:0 16px;font-weight:600;cursor:pointer}
+.ph input{display:none}
+.info{padding:22px;display:flex;flex-direction:column;gap:12px}
+.info h2{font-size:clamp(26px,5vw,38px)}
+.dose{align-self:flex-start;background:var(--acc);color:#111;font-weight:600;border-radius:8px;padding:4px 10px}
+.info ul{margin:0;padding-left:20px;color:#ddd}
+.timer{font:800 60px Outfit,sans-serif;color:var(--acc);line-height:1}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.go{background:var(--acc);color:#111}.alt{background:#333;color:#fff}
+.bar{height:6px;background:#333;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}
+#state{color:#bbb}
+.sr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cnt{background:#262626;border-radius:14px;padding:10px 12px}
+.cnt span{display:block;color:#aaa;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.cnt .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cnt b{font:800 clamp(28px,7vw,40px) Outfit,sans-serif;line-height:1.05;text-align:center;flex:1}
+.cnt button{min-height:44px;width:44px;padding:0;background:#3a3a3a;color:#fff;font-size:22px;flex:none}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:#444}
+.dots i.ok{background:var(--acc)}.dots i.cur{background:transparent;box-shadow:0 0 0 2px var(--acc) inset}
+</style>
+<section id="player">
+<div class="stage">
+<div class="screen" id="screen"></div>
+<div class="info">
+<span class="dose" id="dose"></span>
+<h2 id="name"></h2>
+<div class="sr">
+<div class="cnt"><span>Série</span><div class="row"><button data-f="s" data-d="-1" aria-label="Une série de moins">−</button><b id="setn"></b><button data-f="s" data-d="1" aria-label="Une série de plus">+</button></div></div>
+<div class="cnt"><span id="unit">Reps</span><div class="row"><button data-f="v" data-d="-1" aria-label="Diminuer">−</button><b id="repn"></b><button data-f="v" data-d="1" aria-label="Augmenter">+</button></div></div>
+</div>
+<div class="dots" id="dots"></div>
+<p id="desc" style="margin:0;color:#e6e6e3"></p>
+<ul id="cues"></ul>
+<div class="timer" id="clock">0:30</div>
+<div class="bar"><i id="prog"></i></div>
+<div class="ctrl">
+<button class="go" id="start">Lancer le bloc</button>
+<button class="alt" id="done">Série faite ✓</button>
+<button class="alt" id="prev">Précédent</button>
+<button class="alt" id="next">Suivant</button>
+</div>
+<div id="state"></div>
+</div>
+</div>
+</section>
+
+<style>
+#list{max-width:1100px;margin:20px auto;padding:0 16px}
+#list h3{font-size:24px;margin-bottom:4px}
+#list p{color:var(--mut);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:4px;min-height:104px;font-weight:600}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.card b{font:800 26px Outfit,sans-serif;color:var(--acc)}
+.card small{color:var(--mut);font-weight:400}
+</style>
+<section id="list">
+<h3 id="gname"></h3>
+<p id="gwhen" style="color:var(--ink);margin:0 0 6px"></p>
+<p id="gsrc"></p>
+<div class="grid" id="cards"></div>
+</section>
+
+<style>
+#prompts{max-width:1100px;margin:24px auto 48px;padding:0 16px}
+#prompts h3{font-size:24px}
+#prompts p{color:var(--mut)}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.pr div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pr pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:8px 0 0;color:var(--ink)}
+.cp{background:var(--ink);color:var(--bg)}
+</style>
+<section id="prompts">
+<h3>Prompts Higgsfield du bloc</h3>
+<p>Fond gris studio, 9:16, caméra fixe. Une vidéo par exercice ; charge-la ensuite dans la fiche au-dessus.</p>
+<div id="plist"></div>
+</section>
+
+<script>
+{
+const base="Photorealistic studio shot, seamless neutral mid-grey background, soft even lighting, single lean athletic runner in black running shorts, black fitted top and bright running shoes, full body always in frame, locked-off camera at hip height, 9:16 vertical, smooth realistic motion, no text, no logo. ";
+const G=[
+{n:"Gammes ABCD",w:"Avant la course",wd:"Après 10 min de footing lent, juste avant ta séance. Version en sautillant.",src:"Reels magda_wronka et kenyan.running.method — 20 m aller, retour en marchant. Débutant : en marchant ; avancé : en sautillant.",rest:30,ex:[
+{id:"a-skip",l:"A",n:"Montées de genoux (A-skip)",en:"A-Skip",dose:"2 × 20 m",t:25,d:"L'éducatif de base du coureur : tu montes le genou à hauteur de hanche en restant haut sur la pointe du pied d'appui. Il apprend à pousser le sol sous toi et à garder le bassin haut, pour une foulée plus efficace.",c:["Haut sur la pointe des pieds","Gainage serré","Genou à hauteur de hanche"],p:"Side profile view. The runner performs A-skips moving forward: tall on the toes, core tight, alternating knee drive up to hip height with the foot dorsiflexed, quick skip on the support foot, opposite arm driving."},
+{id:"b-skip",l:"B",n:"Griffé (B-skip)",en:"B-Skip",dose:"2 × 20 m",t:25,d:"Comme l'A-skip, mais la jambe se déplie devant puis revient griffer le sol vers l'arrière. Il travaille les ischios et la pose de pied sous le bassin, ce qui évite de freiner à chaque foulée.",c:["Genou d'abord vers le haut","Puis la jambe se déplie et griffe le sol","Contact sous le bassin"],p:"Side profile view. The runner performs B-skips moving forward: knee drives up first, then the lower leg extends forward and sweeps down and back in a pawing motion to land under the hips, rhythmic skip, tall posture."},
+{id:"c-butt",l:"C",n:"Talons-fesses (C)",en:"Butt Kicks",dose:"2 × 20 m",t:25,d:"Le talon remonte directement sous la fesse à chaque pas, genou pointé vers le sol. Il raccourcit le retour de jambe pour un cycle plus rapide et échauffe les ischios.",c:["Talon qui monte sous la fesse","Genou pointé vers le sol","Petits pas rapides"],p:"Side profile view. The runner moves forward with fast butt kicks: heels pulled straight up under the glutes, knees pointing down, quick light steps on the forefoot, arms swinging at 90 degrees."},
+{id:"d-straight",l:"D",n:"Jambes tendues (D)",en:"Straight Leg Run",dose:"2 × 20 m",t:25,d:"Tu avances jambes tendues comme des ciseaux, orteils tirés vers le tibia, et tu griffes le sol sous le bassin. Il renforce ischios et fessiers et apprend une pose active et réactive. (Fusionné avec les « Straight Leg Kicks » kenyans.)",c:["Jambe tendue qui monte devant, pied flex","Orteils tirés vers le tibia","Pose griffée sous le bassin"],p:"Side profile view. The runner moves forward with straight legs kicking up in front to about 60 degrees, toes pulled up toward the shin, then clawing down to land actively on the forefoot under the hips, opposite arm swinging, upright torso."}]},
+{n:"Skips kenyans",w:"Avant la course",wd:"Enchaîne-les après les gammes ABCD, surtout avant une séance de fractionné ou de vitesse.",src:"Reel kenyan.running.method — 30 m aller, retour en marchant.",rest:30,ex:[
+{id:"k-arms",l:"A",n:"Skips bras écartés",en:"Arms Wide",dose:"2 × 30 m",t:30,d:"Un A-skip avec les bras tendus à l'horizontale. Sans l'aide des bras, ce sont les jambes et le gainage qui font tout le travail : excellent pour la stabilité du buste et l'équilibre.",c:["Skip rythmé, avant-pied actif","Bras tendus à l'horizontale, épaules basses","Buste droit"],p:"Side profile view. The runner skips forward rhythmically with a quick double contact on the forefoot and knee lifting to hip height, both arms held straight out to the sides at shoulder height, upright torso, relaxed shoulders."},
+{id:"k-quick",l:"B",n:"Skips pas rapides",en:"Quick Steps",dose:"2 × 30 m",t:30,d:"Des petits skips très bas et très rapides sur l'avant-pied. Ils développent la fréquence de pas et la réactivité des chevilles, utiles pour relancer et tenir une cadence élevée.",c:["Pas très courts et très rapides","Faible levée de genou, fréquence max","Coudes à 90°"],p:"Side profile view. The runner moves forward with very short, very fast low skips on the balls of the feet, low knee lift, high cadence, quick arm swing with elbows at 90 degrees, tall posture."},
+{id:"k-clap",l:"C",n:"Skips clap au-dessus",en:"Overhead Clap",dose:"2 × 30 m",t:30,d:"Skip genou haut avec un clap des mains au-dessus de la tête à chaque saut. Il travaille la coordination bras-jambes et oblige à rester gainé et grand, sans cambrer.",c:["Skip genou haut","Clap au-dessus de la tête à chaque saut","Gainage, pas de cambrure"],p:"Front three-quarter view. The runner does high-knee skips forward and claps both hands straight above the head on every skip, arms fully extended, core braced, coordinated rhythm."}]},
+{n:"Pliométrie disque",w:"Après la course",wd:"Après un footing facile uniquement, jamais après du fractionné ou une sortie longue (fatigue = mauvaises réceptions). Ou un jour sans course. 2 fois par semaine max.",src:"Reel valicentif — récup 30 à 60 s entre les séries. Séries lues à l'écran, à vérifier.",rest:45,ex:[
+{id:"p-pogo",l:"1",n:"Pogos sur le disque",en:"Plate Pogo Hops",dose:"4 × 15",t:30,d:"Petits rebonds pieds joints sur un disque, en rebondissant uniquement avec les chevilles. Il rend le tendon d'Achille et les mollets plus « élastiques » pour mieux renvoyer l'énergie à chaque appui.",c:["Pieds joints sur le disque","Rebonds courts sur les chevilles","Genoux presque tendus"],p:"Rear view. The runner stands with both feet on a low round weight plate on the floor and does quick small pogo hops in place, bouncing off the ankles with nearly straight knees, hands on hips."},
+{id:"p-onoff",l:"2",n:"Sauts dessus-dessous",en:"On-Off Plate Hops",dose:"3 × 15",t:30,d:"Tu sautes pieds joints sur le disque puis tu en redescends, avec des contacts au sol très brefs. Il ajoute de la hauteur et de la coordination aux pogos.",c:["Saut pieds joints sur le disque","Redescente de l'autre côté","Contacts brefs"],p:"Rear view. The runner hops with both feet onto a low round weight plate and off again, alternating sides with quick light ground contacts, hands on hips, upright posture."},
+{id:"p-lat",l:"3",n:"Sauts latéraux 1 jambe",en:"Single-Leg Lateral Hops",dose:"3 × 10 / jambe",t:40,d:"Sur une jambe, sauts de côté par-dessus le disque. Il renforce la cheville et la hanche dans le plan latéral, ce qui protège des entorses et stabilise le genou.",c:["Sur une jambe","Saut latéral par-dessus le disque","Réception stable, genou dans l'axe"],p:"Rear view. The runner balances on one leg and hops sideways back and forth over a low round weight plate on the floor, stable landings with the knee aligned, arms used for balance."},
+{id:"p-single",l:"4",n:"Sauts 1 jambe sur le disque",en:"Single-Leg Plate Hops",dose:"2 × 12 / jambe",t:40,d:"Sur une jambe, tu montes et redescends du disque. C'est le plus proche de la course, qui n'est qu'une suite d'appuis sur une jambe : il développe la raideur réactive de la cheville.",c:["Sur une jambe","Monte et redescends du disque","Cheville réactive"],p:"Rear view. The runner on one leg hops up onto a low round weight plate and back down repeatedly, reactive ankle, controlled knee, free leg bent, arms for balance."}]},
+{n:"Mini-bande",w:"Avant la course",wd:"En activation avant de partir : 2 séries au lieu de 4. La version complète (4 séries) peut se faire après un footing facile.",src:"Reel v.valihura — bande élastique autour des chevilles, intensité max, pieds légers.",rest:30,ex:[
+{id:"b-jacks",l:"1",n:"Sauts écart-serré",en:"Band Jacks",dose:"4 × 30 s",t:30,d:"Jumping jacks avec les jambes seulement, contre la résistance de la bande. Il active les moyens fessiers qui stabilisent le bassin à chaque foulée.",c:["Bande aux chevilles","Saut pieds écartés puis serrés","Le plus vite possible"],p:"Front view. The runner with a green mini resistance band around both ankles performs fast jumping jacks with the legs only, feet jumping wide then together, hands on hips, light quick contacts."},
+{id:"b-scissor",l:"2",n:"Ciseaux rapides",en:"Band Scissor Switches",dose:"4 × 30 s",t:30,d:"Un pied devant, un pied derrière, et tu inverses en petits sauts rapides contre la bande. Il travaille la vitesse d'alternance des jambes et les fléchisseurs de hanche.",c:["Un pied devant, un derrière","Inverse en petits sauts rapides","Reste sur l'avant-pied"],p:"Side profile view. The runner with a green mini resistance band around both ankles does rapid small scissor switches, alternating one foot forward and one back with tiny quick hops on the forefoot, hands on hips."},
+{id:"b-fwd",l:"3",n:"Coup de pied avant",en:"Band Forward Taps",dose:"4 × 20 / jambe",t:40,d:"Sur une jambe, l'autre pied tape vers l'avant en tirant la bande. La jambe d'appui travaille son équilibre pendant que la hanche de l'autre jambe gagne en vitesse de ramené.",c:["Une jambe d'appui fixe","L'autre tire la bande vers l'avant","Retour contrôlé"],p:"Side profile view. The runner with a green mini resistance band around both ankles stands on one leg and repeatedly taps the other foot forward against the band resistance, then returns, fast and controlled, hands on hips."},
+{id:"b-lat",l:"4",n:"Écarts latéraux",en:"Band Lateral Taps",dose:"4 × 20 / jambe",t:40,d:"Sur une jambe, l'autre pied pousse la bande sur le côté. Il cible le moyen fessier, clé pour éviter que le genou rentre et que le bassin bascule en course.",c:["Une jambe d'appui fixe","L'autre pousse la bande sur le côté","Bassin stable"],p:"Front view. The runner with a green mini resistance band around both ankles stands on one leg and repeatedly taps the other foot out to the side against the band, then back, stable hips, hands on hips."}]},
+{n:"Renfo kettlebell",w:"Après la course",wd:"Après un footing facile ou un jour de repos. Évite la veille d'une séance importante.",src:"Reel rodgogetactive — pied d'appui surélevé sur un disque.",rest:60,ex:[
+{id:"r-lunge",l:"1",n:"Fente avant → arrière + kettlebell",en:"Front to Reverse Lunge w/ KB Transfer",dose:"3 × 8 / jambe",t:45,d:"Fente avant puis fente arrière avec la même jambe, sans la poser entre les deux, en passant la kettlebell sous la cuisse. Il renforce chaque jambe séparément et défie l'équilibre et le gainage, comme en course.",c:["Pied d'appui sur un disque","Fente avant puis fente arrière sans poser","Passe la kettlebell sous la cuisse avant"],p:"Front three-quarter view. The runner stands with one foot on a low round weight plate holding a kettlebell, steps the other leg forward into a lunge and passes the kettlebell under the front thigh to the other hand, returns, then steps the same leg back into a reverse lunge and passes it under the front thigh again. Controlled and balanced."}]}
+];
+{const X={};G.forEach(b=>b.ex.forEach(e=>X[e.id]=e));
+const R=(id,dose,t)=>Object.assign({},X[id],dose?{dose}:{},t?{t}:{});
+G.unshift(
+{n:"Séance avant course",tag:"routine",w:"Mardi — avant le fractionné",wd:"Après 10 min de footing lent. Environ 15 min, puis ta séance de qualité. Le dimanche, ne garde que les gammes ABCD.",src:"Routine construite à partir de tes 5 reels.",rest:20,ex:[R("a-skip"),R("b-skip"),R("c-butt"),R("d-straight"),R("k-arms","1 × 30 m"),R("k-quick","2 × 30 m"),R("k-clap","1 × 30 m"),R("b-jacks","2 × 30 s"),R("b-lat","2 × 20 / jambe")]},
+{n:"Séance après footing",tag:"routine",w:"Jeudi — après le footing facile",wd:"Environ 25 min. Pliométrie d'abord, tant que tu es frais, puis le renfo.",src:"Semaines 1-2 : moitié des séries. Dernière semaine avant le 10 km : moitié des séries, rien les 5 derniers jours.",rest:45,ex:[R("p-pogo"),R("p-onoff"),R("p-lat"),R("p-single"),R("r-lunge")]},
+{n:"Renfo sans course",tag:"routine",w:"Vendredi — jour sans course",wd:"Environ 20 min. 2e séance de performance de la semaine, 48 h avant la sortie longue.",src:"Semaines 1-2 : moitié des séries.",rest:30,ex:[R("b-jacks"),R("b-scissor"),R("b-fwd"),R("b-lat"),R("p-pogo","3 × 15"),R("p-single","2 × 10 / jambe"),R("r-lunge","2 × 8 / jambe")]}
+);}
+let g=0,i=0,set=1,run=false,phase="work",left=0,tm=null,vids={};
+// Séries et reps : lues dans "dose" (ex. "4 × 15", "2 × 20 m", "3 × 10 / jambe"), réglables et gardées dans localStorage.
+const P=d=>{const m=d.match(/(\d+)\s*×\s*(\d+)\s*(m|s)?(\s*\/\s*jambe)?/)||[0,1,1];return{s:+m[1],v:+m[2],u:m[3]||"",leg:!!m[4]}};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(_){return{}}};
+const ST=load("drills-sr"),LOG=load("drills-log");
+const K=e=>G[g].n+"|"+e.id;
+const C=e=>Object.assign(P(e.dose),ST[K(e)]);
+const DT=c=>c.s+" × "+c.v+(c.u?" "+c.u:"")+(c.leg?" / jambe":"");
+const WT=e=>{const c=C(e);return c.u=="s"?c.v:e.t};
+const $=s=>document.getElementById(s);
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const E=()=>G[g].ex[i];
+function tabs(){$("tabs").innerHTML=G.map((x,k)=>'<button class="'+(k==g?'on':'')+'" data-k="'+k+'">'+x.n+' · '+(x.tag||(x.w=="Avant la course"?"avant":"après"))+'</button>').join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{stop();g=+b.dataset.k;go(0);tabs();prompts()})}
+// Vidéos chargées depuis le téléphone : gardées dans IndexedDB pour rester après fermeture.
+const db=new Promise(ok=>{try{const q=indexedDB.open("drills",1);q.onupgradeneeded=()=>q.result.createObjectStore("v");q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch(_){ok(null)}});
+const dbDo=(mode,fn)=>db.then(d=>d&&new Promise(ok=>{const t=d.transaction("v",mode),r=fn(t.objectStore("v"));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ok(null)}));
+function placeholder(e,key){
+  $("screen").innerHTML='<div class="ph"><b>'+e.l+'</b>'+e.en+'<br><label>Charger la vidéo<input type="file" accept="video/*" id="f"></label></div>';
+  $("f").onchange=ev=>{const f=ev.target.files[0];if(f){vids[key]=URL.createObjectURL(f);dbDo("readwrite",s=>s.put(f,key));screen();cards()}};
+}
+function screen(){
+  const e=E(),key=e.id;
+  if(vids[key]){$("screen").innerHTML='<video src="'+vids[key]+'" autoplay loop muted playsinline></video>';return}
+  // Sinon, essaie videos/<id>.mp4 livré avec l'appli ; à défaut, bouton de chargement.
+  $("screen").innerHTML='<video src="videos/'+key+'.mp4" autoplay loop muted playsinline></video>';
+  $("screen").querySelector("video").onerror=()=>{if(E().id==key&&!vids[key])placeholder(e,key)};
+}
+function show(){const e=E();
+  $("name").textContent=e.l+". "+e.n;$("desc").textContent=e.d;
+  $("cues").innerHTML=e.c.map(c=>"<li>"+c+"</li>").join("");
+  $("gname").textContent=G[g].n;$("gsrc").textContent=G[g].src;$("gwhen").innerHTML="<strong style=\"color:var(--acc)\">"+G[g].w+"</strong> — ";$("gwhen").append(G[g].wd);
+  screen();cards();counters();tick()}
+function tick(){const tot=phase=="work"?WT(E()):phase=="rest"?G[g].rest:1,c=C(E()),nx=G[g].ex[i+1];
+  $("clock").textContent=fmt(Math.max(0,left));$("prog").style.width=(phase=="done"?100:100*(tot-left)/tot)+"%";
+  $("state").textContent=phase=="done"?"Bloc terminé, bravo !":run?(phase=="work"?"Effort — série "+set+"/"+c.s+" · exercice "+(i+1)+"/"+G[g].ex.length:"Récup — ensuite : "+(set<c.s?"série "+(set+1)+"/"+c.s:nx?nx.n:"")):(phase=="rest"?"Récup en pause":"Prêt"+(LOG[G[g].n]?" — dernière séance le "+LOG[G[g].n]:""))}
+function counters(){const c=C(E());
+  $("dose").textContent=DT(c);$("setn").textContent=Math.min(set,c.s)+" / "+c.s;$("repn").textContent=c.v;
+  $("unit").textContent=(c.u=="s"?"Secondes":c.u=="m"?"Mètres":"Reps")+(c.leg?" / jambe":"");
+  $("dots").innerHTML=Array.from({length:c.s},(_,k)=>'<i class="'+(phase=="done"||k+1<set||(phase=="rest"&&k+1==set)?"ok":k+1==set?"cur":"")+'"></i>').join("")}
+function go(n){const L=G[g].ex.length;i=(n+L)%L;set=1;phase="work";left=WT(E());show()}
+function finish(){stop();phase="done";left=0;
+  LOG[G[g].n]=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"});localStorage.setItem("drills-log",JSON.stringify(LOG));
+  counters();tick()}
+function endWork(){if(set>=C(E()).s&&i==G[g].ex.length-1){finish();return}phase="rest";left=G[g].rest;counters();tick()}
+function endRest(){if(set<C(E()).s){set++;phase="work";left=WT(E());counters();tick()}else{i++;set=1;phase="work";left=WT(E());show()}}
+function step(){left--;if(left<0){phase=="work"?endWork():endRest();return}tick()}
+// Garde l'écran allumé pendant que le minuteur tourne.
+let wake=null;
+const wakeOn=async()=>{try{wake=await navigator.wakeLock.request("screen")}catch(_){}};
+const wakeOff=()=>{if(wake){wake.release().catch(()=>{});wake=null}};
+document.addEventListener("visibilitychange",()=>{if(run&&document.visibilityState=="visible")wakeOn()});
+function stop(){run=false;clearInterval(tm);wakeOff();$("start").textContent="Lancer le bloc"}
+$("start").onclick=()=>{if(run){stop();tick();return}if(phase=="done")go(0);run=true;wakeOn();$("start").textContent="Pause";tm=setInterval(step,1000);tick()};
+// Série faite : pendant le minuteur, termine la phase en cours ; sans minuteur, passe à la série suivante.
+$("done").onclick=()=>{if(phase=="done")return;if(run){phase=="work"?endWork():endRest();return}
+  if(phase=="work"&&set>=C(E()).s&&i==G[g].ex.length-1)finish();else endRest()};
+document.querySelectorAll(".sr button").forEach(b=>b.onclick=()=>{const e=E(),c=C(e),f=b.dataset.f,st=f=="v"&&c.u?5:1;
+  c[f]=Math.max(1,Math.min(f=="s"?10:300,c[f]+st*b.dataset.d));ST[K(e)]={s:c.s,v:c.v};localStorage.setItem("drills-sr",JSON.stringify(ST));
+  if(set>c.s)set=c.s;if(c.u=="s"&&phase=="work"&&!run)left=c.v;counters();cards();tick()});
+$("prev").onclick=()=>go(i-1);$("next").onclick=()=>go(i+1);
+function cards(){
+  $("cards").innerHTML=G[g].ex.map((e,k)=>'<button class="card'+(k==i?' on':'')+'" data-k="'+k+'"><b>'+e.l+'</b>'+e.n+'<small>'+DT(C(e))+(vids[e.id]?' · vidéo ✓':'')+'</small></button>').join("");
+  document.querySelectorAll(".card").forEach(b=>b.onclick=()=>{stop();go(+b.dataset.k);$("player").scrollIntoView({behavior:"smooth"})})}
+function prompts(){
+  $("plist").innerHTML=G[g].ex.map((e,k)=>'<div class="pr"><div><strong>'+e.l+'. '+e.en+'</strong><button class="cp" data-k="'+k+'">Copier</button></div><pre>'+base+e.p+'</pre></div>').join("");
+  document.querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(base+G[g].ex[+b.dataset.k].p);b.textContent="Copié"}catch(_){b.textContent="Sélectionne le texte"}})}
+tabs();prompts();go(0);
+dbDo("readonly",s=>s.getAllKeys()).then(keys=>{if(!keys||!keys.length)return;
+  Promise.all(keys.map(k=>dbDo("readonly",s=>s.get(k)).then(b=>{if(b)vids[k]=URL.createObjectURL(b)}))).then(()=>{screen();cards()})});
+}
+if("serviceWorker" in navigator&&location.protocol!="file:")navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
