@@ -1,5 +1,5 @@
 // Change la version à chaque mise à jour de l'appli pour forcer le rafraîchissement du cache.
-const V = "drills-v5";
+const V = "drills-v6";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

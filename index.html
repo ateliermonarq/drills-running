@@ -131,7 +131,10 @@ const DT=c=>c.s+" × "+c.v+(c.u?" "+c.u:"")+(c.leg?" / jambe":"");
 const WT=(e,c)=>c.u=="s"?c.v:e.t;
 const $=s=>document.getElementById(s);
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-let g=0,i=0,set=1,run=false,phase="work",left=0,tot=1,tm=null,done=new Set();
+let g=0,i=0,set=1,run=false,phase="work",left=0,tot=1,tm=null,done=new Set(),pre=false,end=0,last=-1;
+const PREP=10; // 10 s de repos avant chaque exercice, puis il démarre tout seul
+const arm=x=>{left=tot=x;end=Date.now()+x*1000;last=-1};
+const prep=()=>{phase="rest";pre=true;arm(PREP)};
 const E=()=>S[g].ex[i],C=()=>P(E().dose);
 let ctx;const beep=(f,d)=>{try{ctx=ctx||new AudioContext();const o=ctx.createOscillator(),v=ctx.createGain();o.frequency.value=f;o.connect(v);v.connect(ctx.destination);v.gain.setValueAtTime(.25,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.start();o.stop(ctx.currentTime+d)}catch(_){}};
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
@@ -144,26 +147,35 @@ function list(){$("list").innerHTML=S[g].ex.map((e,k)=>'<button class="'+(k==i?"
 function draw(){const c=C();
   $("clock").textContent=fmt(Math.max(0,left));$("clock").className="clock"+(phase=="rest"?" rest":"");
   $("prog").style.width=(phase=="end"?100:100*(tot-left)/tot)+"%";
-  $("phase").innerHTML=phase=="end"?"<em>Séance terminée, bravo !</em>":"<em>"+(phase=="rest"?"Récup":"Effort")+"</em> · série "+set+" / "+c.s+(c.u=="s"?"":" · "+c.v+(c.u?" "+c.u:" reps")+(c.leg?" / jambe":""));
-  $("sets").innerHTML=Array.from({length:c.s},(_,k)=>'<i class="'+(phase=="end"||k+1<set||(phase=="rest"&&k+1==set)?"ok":k+1==set?"cur":"")+'"></i>').join("")}
-function go(n){const L=S[g].ex.length;i=(n+L)%L;set=1;phase="work";const c=C();left=tot=WT(E(),c);
+  $("phase").innerHTML=phase=="end"?"<em>Séance terminée, bravo !</em>":pre?"<em>Repos</em> · prochain exo, ça démarre tout seul":"<em>"+(phase=="rest"?"Récup":"Effort")+"</em> · série "+set+" / "+c.s+(c.u=="s"?"":" · "+c.v+(c.u?" "+c.u:" reps")+(c.leg?" / jambe":""));
+  $("sets").innerHTML=Array.from({length:c.s},(_,k)=>'<i class="'+(phase=="end"||k+1<set||(phase=="rest"&&!pre&&k+1==set)?"ok":k+1==set?"cur":"")+'"></i>').join("")}
+function go(n){const L=S[g].ex.length;i=(n+L)%L;set=1;phase="work";pre=false;const c=C();arm(WT(E(),c));
   $("name").textContent=E().n;$("dose").textContent=DT(c);$("pos").textContent=(i+1)+" / "+L;$("desc").textContent=E().d;
   screen();list();draw()}
 function next(){const c=C();
-  if(phase=="work"){done.add(i);if(set>=c.s&&i==S[g].ex.length-1){stop();phase="end";left=0;beep(880,.6);buzz([200,100,200]);list();draw();return}
-    phase="rest";left=tot=S[g].rest;beep(440,.3);buzz(200)}
-  else if(set<c.s){set++;phase="work";left=tot=WT(E(),c);beep(880,.3);buzz(300)}
-  else{go(i+1);beep(880,.3);buzz(300);return}
+  if(phase=="work"){done.add(i);
+    if(set>=c.s){if(i==S[g].ex.length-1){stop();phase="end";left=0;beep(880,.6);buzz([200,100,200]);list();draw();return}
+      go(i+1);prep();beep(440,.3);buzz(200);draw();return}
+    phase="rest";arm(S[g].rest);beep(440,.3);buzz(200)}
+  else if(pre){pre=false;phase="work";arm(WT(E(),c));beep(880,.3);buzz(300)}
+  else{set++;phase="work";arm(WT(E(),c));beep(880,.3);buzz(300)}
   draw()}
-function step(){left--;if(left<=3&&left>0)beep(660,.08);if(left<=0){next();return}draw()}
+// Chrono basé sur l'heure réelle : il ne prend pas de retard si le téléphone ralentit l'appli.
+function step(){left=Math.ceil((end-Date.now())/1000);
+  if(left<=3&&left>0&&left!=last){last=left;beep(660,.08)}
+  if(left<=0){next();return}draw()}
 let wake=null;const wakeOn=async()=>{try{wake=await navigator.wakeLock.request("screen");wake.addEventListener("release",()=>{wake=null})}catch(_){}};
 // Écran toujours allumé tant que l'appli est ouverte (Wake Lock, relancé au retour et au moindre toucher).
 const keep=()=>{if(!wake&&document.visibilityState=="visible")wakeOn()};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"){wake=null;keep()}});
 addEventListener("pointerdown",keep,{passive:true});keep();
 function stop(){run=false;clearInterval(tm);$("start").textContent="Go"}
-$("start").onclick=()=>{if(run){stop();return}if(phase=="end"){done.clear();go(0)}run=true;wakeOn();beep(880,.15);$("start").textContent="Pause";tm=setInterval(step,1000)};
-$("prev").onclick=()=>{stop();go(i-1)};$("next").onclick=()=>{stop();go(i+1)};
+const play=()=>{run=true;end=Date.now()+left*1000;wakeOn();$("start").textContent="Pause";clearInterval(tm);tm=setInterval(step,250)};
+$("start").onclick=()=>{if(run){stop();return}if(phase=="end"){done.clear();go(0)}
+  if(phase=="work"&&set==1&&left==tot&&!pre){prep();draw()}beep(880,.15);play()};
+// ◀ ▶ : si le chrono tourne, il continue (10 s de repos puis l'exo suivant démarre).
+const jump=n=>{const r=run;stop();go(n);if(r){prep();draw();play()}};
+$("prev").onclick=()=>jump(i-1);$("next").onclick=()=>jump(i+1);
 $("more").onclick=()=>$("sheet").classList.add("open");$("close").onclick=()=>$("sheet").classList.remove("open");
 tabs();go(0);
 }
